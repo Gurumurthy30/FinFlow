@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow — Statement Analyzer</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body class="theme-lime">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Fin<span class="accent">Flow</span></h1>
+        <p class="subtitle">Bank statement analyzer</p>
+      </div>
+      <div class="topbar-controls">
+        <select id="theme-picker">
+          <option value="theme-lime">Lime</option>
+          <option value="theme-ocean">Ocean</option>
+          <option value="theme-sunset">Sunset</option>
+          <option value="theme-violet">Violet</option>
+        </select>
+        <span id="user-greeting" class="hint"></span>
+        <button id="logout-btn" class="secondary">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== ACCOUNTS ===================== -->
+    <section class="card">
+      <h2>Your accounts</h2>
+      <p class="hint">Upload a bank statement PDF - the bank name and account are
+        detected automatically from the statement itself, and an account is created
+        or matched for you. Tick the checkbox next to any account(s) you want to
+        analyze below.</p>
+
+      <div class="inline-form">
+        <input type="file" id="statement-upload" accept=".pdf" />
+        <button id="upload-btn" type="button">Upload statement</button>
+      </div>
+
+      <ul id="account-list" class="account-list"></ul>
+    </section>
+
+    <!-- ===================== ANALYSIS ===================== -->
+    <section class="card" id="analysis-section" hidden>
+      <div class="section-header">
+        <h2>Analysis</h2>
+        <div class="date-filter">
+          <label>From <input type="date" id="date-from" /></label>
+          <label>To <input type="date" id="date-to" /></label>
+          <button id="clear-filter-btn" class="secondary">Clear</button>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="summary-card">
+          <p class="summary-label">Income</p>
+          <p class="summary-value income" id="summary-income">₹0</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Expense</p>
+          <p class="summary-value expense" id="summary-expense">₹0</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Net</p>
+          <p class="summary-value" id="summary-balance">₹0</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Avg. daily spend</p>
+          <p class="summary-value" id="summary-avg-daily">₹0</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>Spending by category</h3>
+          <canvas id="category-chart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Income vs expense by month</h3>
+          <canvas id="monthly-chart"></canvas>
+        </div>
+        <div class="chart-box wide">
+          <h3>Balance over time</h3>
+          <canvas id="balance-chart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Top merchants</h3>
+          <canvas id="merchants-chart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Spending by day of week</h3>
+          <canvas id="dow-chart"></canvas>
+        </div>
+      </div>
+
+      <div id="comparison-box" class="chart-box wide" hidden>
+        <h3>Comparing accounts</h3>
+        <canvas id="comparison-chart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Largest expenses</h3>
+        <ul id="largest-list" class="largest-list"></ul>
+      </div>
+
+      <h3>Transactions</h3>
+      <table class="txn-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Account</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="txn-table-body"></tbody>
+      </table>
+      <div class="pagination">
+        <button id="prev-page-btn" class="secondary">← Prev</button>
+        <span id="page-indicator" class="hint"></span>
+        <button id="next-page-btn" class="secondary">Next →</button>
+      </div>
+    </section>
+
+    <!-- ===================== SETTINGS ===================== -->
+    <section class="card" id="settings-section" hidden>
+      <h2>Category rules</h2>
+      <p class="hint">Teach FinFlow your own categories. If a transaction's description
+        contains the keyword, it gets your category instead of the default guess - and
+        any already-imported transactions matching it get fixed retroactively too.</p>
+
+      <form id="add-rule-form" class="inline-form">
+        <input type="text" id="rule-keyword" placeholder="Keyword (e.g. super money)" required />
+        <input type="text" id="rule-category" placeholder="Category (e.g. Wallet Top-up)" required />
+        <button type="submit">Add rule</button>
+      </form>
+
+      <ul id="rule-list" class="rule-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

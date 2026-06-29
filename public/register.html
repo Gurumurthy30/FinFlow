@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create account — FinFlow</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="theme-lime">
+
+  <div class="auth-page">
+    <p class="auth-logo">Fin<span class="accent">Flow</span></p>
+    <p class="hint">Create your account</p>
+
+    <form id="register-form" class="auth-form">
+      <input type="text" id="name" placeholder="Name" required autocomplete="name" />
+      <input type="email" id="email" placeholder="Email" required autocomplete="email" />
+      <input type="password" id="password" placeholder="Password (min 6 characters)" required minlength="6" autocomplete="new-password" />
+      <p id="error-msg" class="error-msg" hidden></p>
+      <button type="submit">Create account</button>
+    </form>
+
+    <p class="hint">Already have an account? <a href="/login.html">Log in</a></p>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>
