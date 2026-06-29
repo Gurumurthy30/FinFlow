@@ -384,4 +384,5 @@ def _owned_ids(user_id, raw):
 
 
 # ---------- local dev convenience (see v1 CODE_GUIDE.md for why) ----------
-app.mount("/", StaticFiles(directory="public", html=True), name="static")
+if os.path.isdir("public"):
+    app.mount("/", StaticFiles(directory="public", html=True), name="static")
