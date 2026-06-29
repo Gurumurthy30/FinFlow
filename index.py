@@ -14,6 +14,7 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import Depends, FastAPI, File, HTTPException, Response, UploadFile
+from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr
@@ -54,6 +55,9 @@ class LoginIn(BaseModel):
     email: EmailStr
     password: str
 
+@app.get("/")
+def root():
+    return RedirectResponse("/index.html")
 
 @app.post("/api/auth/register", status_code=201)
 def register(data: RegisterIn, response: Response):
